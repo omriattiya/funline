@@ -14,6 +14,8 @@ import {
   ChevronUp,
   Sparkles,
 } from "lucide-react";
+import DatePicker from "./DatePicker";
+import EmojiPicker from "./EmojiPicker";
 
 export default function PointEditor() {
   const { timeline, addPoint, updatePoint, removePoint, reorderPoints } =
@@ -92,7 +94,7 @@ export default function PointEditor() {
                 <div
                   className="overflow-hidden transition-all duration-300 ease-out"
                   style={{
-                    maxHeight: isExpanded ? 300 : 0,
+                    maxHeight: isExpanded ? 400 : 0,
                     opacity: isExpanded ? 1 : 0,
                   }}
                 >
@@ -110,13 +112,11 @@ export default function PointEditor() {
                     </div>
                     <div>
                       <Label className="text-xs font-medium text-muted-foreground">Date</Label>
-                      <Input
+                      <DatePicker
                         value={point.date}
-                        onChange={(e) =>
-                          updatePoint(point.id, { date: e.target.value })
+                        onChange={(date) =>
+                          updatePoint(point.id, { date })
                         }
-                        className="h-8 text-sm rounded-lg mt-1"
-                        placeholder="e.g. Jan 2024"
                       />
                     </div>
                     <div>
@@ -134,31 +134,33 @@ export default function PointEditor() {
                     </div>
                     <div className="flex gap-2">
                       <div className="flex-1">
-                        <Label className="text-xs font-medium text-muted-foreground">Icon / Emoji</Label>
-                        <Input
+                        <Label className="text-xs font-medium text-muted-foreground">Emoji</Label>
+                        <EmojiPicker
                           value={point.icon ?? ""}
-                          onChange={(e) =>
-                            updatePoint(point.id, { icon: e.target.value })
+                          onChange={(icon) =>
+                            updatePoint(point.id, { icon })
                           }
-                          className="h-8 text-sm rounded-lg mt-1"
-                          placeholder="e.g. 🎉"
                         />
                       </div>
-                      <div className="w-20">
+                      <div>
                         <Label className="text-xs font-medium text-muted-foreground">Color</Label>
-                        <div className="relative mt-1">
-                          <Input
+                        <label className="relative mt-1 block h-8 w-8 cursor-pointer rounded-full border-2 border-border shadow-sm transition-all hover:scale-110 hover:shadow-md active:scale-95"
+                          style={{
+                            backgroundColor:
+                              point.color || palette[index % palette.length],
+                          }}
+                        >
+                          <input
                             type="color"
                             value={
-                              point.color ||
-                              palette[index % palette.length]
+                              point.color || palette[index % palette.length]
                             }
                             onChange={(e) =>
                               updatePoint(point.id, { color: e.target.value })
                             }
-                            className="h-8 p-0.5 cursor-pointer rounded-lg"
+                            className="absolute inset-0 h-full w-full cursor-pointer opacity-0"
                           />
-                        </div>
+                        </label>
                       </div>
                     </div>
                   </div>

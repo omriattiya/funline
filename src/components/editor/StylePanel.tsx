@@ -144,13 +144,18 @@ export default function StylePanel() {
             <Label className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-1.5 block">
               Accent
             </Label>
-            <div className="flex items-center gap-2 p-2 rounded-xl border bg-card">
-              <Input
-                type="color"
-                value={style.accentColor}
-                onChange={(e) => setStyle({ accentColor: e.target.value })}
-                className="w-8 h-8 p-0 border-0 cursor-pointer rounded-lg"
-              />
+            <div className="flex items-center gap-2.5 p-2 rounded-xl border bg-card">
+              <label
+                className="relative block h-8 w-8 flex-shrink-0 cursor-pointer rounded-full border-2 border-border shadow-sm transition-all hover:scale-110 hover:shadow-md active:scale-95"
+                style={{ backgroundColor: style.accentColor }}
+              >
+                <input
+                  type="color"
+                  value={style.accentColor}
+                  onChange={(e) => setStyle({ accentColor: e.target.value })}
+                  className="absolute inset-0 h-full w-full cursor-pointer opacity-0"
+                />
+              </label>
               <span className="text-[10px] text-muted-foreground font-mono">
                 {style.accentColor}
               </span>
@@ -160,13 +165,18 @@ export default function StylePanel() {
             <Label className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-1.5 block">
               Background
             </Label>
-            <div className="flex items-center gap-2 p-2 rounded-xl border bg-card">
-              <Input
-                type="color"
-                value={style.backgroundColor}
-                onChange={(e) => setStyle({ backgroundColor: e.target.value })}
-                className="w-8 h-8 p-0 border-0 cursor-pointer rounded-lg"
-              />
+            <div className="flex items-center gap-2.5 p-2 rounded-xl border bg-card">
+              <label
+                className="relative block h-8 w-8 flex-shrink-0 cursor-pointer rounded-full border-2 border-border shadow-sm transition-all hover:scale-110 hover:shadow-md active:scale-95"
+                style={{ backgroundColor: style.backgroundColor }}
+              >
+                <input
+                  type="color"
+                  value={style.backgroundColor}
+                  onChange={(e) => setStyle({ backgroundColor: e.target.value })}
+                  className="absolute inset-0 h-full w-full cursor-pointer opacity-0"
+                />
+              </label>
               <span className="text-[10px] text-muted-foreground font-mono">
                 {style.backgroundColor}
               </span>
